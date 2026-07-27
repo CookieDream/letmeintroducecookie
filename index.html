@@ -1,62 +1,324 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>登陆梦世界 - Cookie</title>
-  <style>
-    body {
-      margin: 0;
-      background: #0b1220;
-      color: #f0f4f8;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      text-align: center;
-    }
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 0.3em;
-      color: #7df9ff;
-      text-shadow: 0 0 8px #7df9ffaa;
-    }
-    p {
-      font-size: 1.2rem;
-      margin-top: 0;
-      margin-bottom: 1.5em;
-      color: #a0cce0;
-    }
-    #name {
-      margin-bottom: 2em;
-      font-weight: bold;
-      font-size: 1.5rem;
-      color: #ffcc00;
-      text-shadow: 0 0 6px #ffcc00aa;
-    }
-    button {
-      background: #7df9ff;
-      border: none;
-      padding: 1em 2em;
-      border-radius: 30px;
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #0b1220;
-      cursor: pointer;
-      box-shadow: 0 0 15px #7df9ffaa;
-      transition: background 0.3s ease;
-    }
-    button:hover {
-      background: #5bd6e9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Software Engineer</title>
+<meta name="description" content="Personal homepage of Your Name. Backend engineer working on distributed systems and developer tools.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:      #FDFDFC;
+  --ink:        #16181D;
+  --ink-soft:   #5C616B;
+  --rule:       #E4E5E7;
+  --accent:     #2B4C8C;
+  --sans: "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:    #0F1114;
+    --ink:      #E8E9EA;
+    --ink-soft: #8B9099;
+    --rule:     #23262B;
+    --accent:   #8FAEE8;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 28px 96px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 104px;
+}
+
+/* ---- block: mono label in the left gutter, content on the right ---- */
+
+.block {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: 7px;
+  user-select: none;
+}
+
+.body > * { margin: 0 0 16px; }
+.body > *:last-child { margin-bottom: 0; }
+
+/* ---- masthead ---- */
+
+.name {
+  font-size: clamp(2.1rem, 6.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.role {
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 0 24px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-family: var(--mono);
+  font-size: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- prose ---- */
+
+p { max-width: 62ch; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding-bottom: 1px;
+}
+
+a:hover { border-bottom-color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- work list ---- */
+
+.work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 16px 14px;
+  margin-left: -14px;
+  box-shadow: inset 2px 0 0 -2px var(--accent);
+  transition: box-shadow 180ms ease, padding-left 180ms ease;
+}
+
+.item:last-child { border-bottom: 1px solid var(--rule); }
+
+.item:hover,
+.item:focus-within {
+  box-shadow: inset 2px 0 0 0 var(--accent);
+  padding-left: 20px;
+}
+
+.item-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 3px;
+}
+
+.item-name a { border-bottom: none; color: var(--ink); }
+.item-name a:hover { color: var(--accent); }
+
+.item-note {
+  color: var(--ink-soft);
+  max-width: 58ch;
+  margin: 0 0 7px;
+  font-size: 0.9375rem;
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.meta span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--rule);
+}
+
+/* ---- toolkit ---- */
+
+.kit {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.kit b {
+  color: var(--ink);
+  font-weight: 500;
+  display: inline-block;
+  min-width: 96px;
+}
+
+/* ---- footer ---- */
+
+.foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 700px) {
+  body { padding: 0 22px 72px; }
+  .page { padding-top: 64px; }
+  .block {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .label { padding-top: 0; }
+}
+
+/* ---- entrance ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    opacity: 0;
+    animation: rise 620ms cubic-bezier(0.22, 0.7, 0.3, 1) forwards;
+  }
+  .block:nth-child(1) { animation-delay: 40ms; }
+  .block:nth-child(2) { animation-delay: 130ms; }
+  .block:nth-child(3) { animation-delay: 200ms; }
+  .block:nth-child(4) { animation-delay: 260ms; }
+  .block:nth-child(5) { animation-delay: 310ms; }
+  .block:nth-child(6) { animation-delay: 350ms; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+</style>
 </head>
+
 <body>
-  <h1>登陆梦世界</h1>
-  <p>欢迎来到我的梦境空间！</p>
-  <div id="name">— Cookie —</div>
-  <button onclick="alert('准备进入梦世界！')">进入梦境</button>
+<main class="page">
+
+  <header class="block">
+    <div class="label">01 &nbsp;Who</div>
+    <div class="body">
+      <h1 class="name">Your Name</h1>
+      <p class="role">Backend engineer. I build the unglamorous parts — schedulers, queues, and the tools that keep a team's builds green.</p>
+      <ul class="links">
+        <li><a href="https://github.com/yourhandle">GitHub</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+        <li><a href="https://x.com/yourhandle">X</a></li>
+        <li><a href="/resume.pdf">Résumé</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="label">02 &nbsp;About</div>
+    <div class="body">
+      <p>I've spent the last five years on infrastructure teams, mostly in Go and Rust. The work I like best sits one layer below the product: making a slow thing fast, or making a fragile thing boring.</p>
+      <p>Currently at <a href="#">Company</a> in Kyoto, working on the internal build platform. Before that, three years on payments infrastructure.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">03 &nbsp;Work</div>
+    <div class="body">
+      <ul class="work">
+        <li class="item">
+          <h2 class="item-name"><a href="https://github.com/yourhandle/project-one">project-one</a></h2>
+          <p class="item-note">A build cache that survives cold starts. Cut our median CI time from 11 minutes to under 3.</p>
+          <div class="meta"><span>Go</span><span>1.2k stars</span><span>maintained</span></div>
+        </li>
+        <li class="item">
+          <h2 class="item-name"><a href="https://github.com/yourhandle/project-two">project-two</a></h2>
+          <p class="item-note">Command-line client for inspecting Kafka consumer lag without opening a dashboard.</p>
+          <div class="meta"><span>Rust</span><span>380 stars</span><span>maintained</span></div>
+        </li>
+        <li class="item">
+          <h2 class="item-name"><a href="https://github.com/yourhandle/project-three">project-three</a></h2>
+          <p class="item-note">A tiny library for retry policies with jitter. Written once, copied into six services since.</p>
+          <div class="meta"><span>Go</span><span>210 stars</span><span>stable</span></div>
+        </li>
+        <li class="item">
+          <h2 class="item-name"><a href="https://github.com/yourhandle/project-four">project-four</a></h2>
+          <p class="item-note">Notes and benchmarks from rewriting a Python service in Rust. Includes the parts that went badly.</p>
+          <div class="meta"><span>Writing</span><span>archived</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">04 &nbsp;Tools</div>
+    <div class="body">
+      <div class="kit">
+        <div><b>Languages</b> Go, Rust, Python, TypeScript</div>
+        <div><b>Systems</b> PostgreSQL, Kafka, Redis, Kubernetes</div>
+        <div><b>Daily</b> Neovim, tmux, ripgrep, just</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">05 &nbsp;Now</div>
+    <div class="body">
+      <p>Reading through the Postgres query planner source. Open to interesting conversations about developer tooling — <a href="mailto:you@example.com">say hello</a>.</p>
+    </div>
+  </section>
+
+  <footer class="block">
+    <div class="label"></div>
+    <div class="body">
+      <div class="foot">Updated July 2026 · <a href="https://github.com/yourhandle/yourhandle.github.io">Source</a></div>
+    </div>
+  </footer>
+
+</main>
 </body>
 </html>
